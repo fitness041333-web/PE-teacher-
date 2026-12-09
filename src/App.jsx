@@ -2114,7 +2114,18 @@ export default function App() {
   const manageClassRosterInfo = getStudentsWithSource(manageClass);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-16 selection:bg-orange-100">
+    <div className="w-full min-h-screen bg-slate-50 text-slate-800 font-sans pb-16 selection:bg-orange-100">
+      {/* 強制覆寫 Vite / Vercel 預設的 #root 寬度限制，確保全站滿版顯示 */}
+      <style>{`
+        html, body, #root {
+          width: 100% !important;
+          max-width: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          display: block !important;
+        }
+      `}</style>
+
       {/* Toast */}
       {toastMessage && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 print:hidden">
@@ -2155,8 +2166,8 @@ export default function App() {
       )}
 
       {/* 頂部 Header */}
-      <div className="pt-8 pb-16 px-4 md:px-8 bg-gradient-to-r from-orange-500 to-amber-500 rounded-b-[3rem] mb-8 print:hidden">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between text-white gap-4">
+      <div className="w-full pt-8 pb-16 px-4 md:px-8 lg:px-10 bg-gradient-to-r from-orange-500 to-amber-500 rounded-b-[2.5rem] mb-8 print:hidden">
+        <div className="w-full flex flex-col md:flex-row items-center justify-between text-white gap-4">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
               <Sun size={30} />
@@ -2203,7 +2214,7 @@ export default function App() {
 
         {/* 雲端寫入錯誤即時診斷條 */}
         {lastSyncError && (
-          <div className="max-w-7xl mx-auto mt-4 bg-red-600 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-4 font-bold text-sm">
+          <div className="w-full mt-4 bg-red-600 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-4 font-bold text-sm">
             <div className="flex items-center gap-2">
               <AlertCircle size={20} className="shrink-0" />
               <span>{lastSyncError}</span>
@@ -2219,7 +2230,7 @@ export default function App() {
       </div>
 
       {/* 主導覽與內容 */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 -mt-12">
+      <div className="w-full px-4 md:px-8 lg:px-10 -mt-12">
         <nav className="flex gap-2 mb-8 bg-white p-2 rounded-3xl shadow-xl border border-slate-100 overflow-x-auto print:hidden">
           {[
             { id: "settings", label: "系統設定", icon: Settings, color: "text-slate-600", activeBg: "bg-slate-800" },
